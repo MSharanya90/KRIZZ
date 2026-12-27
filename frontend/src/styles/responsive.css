@@ -1,0 +1,66 @@
+@media (max-width: 960px) {
+  .match-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3,
+  .quick-links,
+  .profile-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+  }
+
+  .topbar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .main-content {
+    padding: 14px 12px calc(var(--bottom-nav-height) + 28px);
+  }
+
+  .app-footer {
+    padding-bottom: calc(var(--bottom-nav-height) + 18px);
+  }
+
+  .scoreboard-main,
+  .scoreboard-crease {
+    grid-template-columns: 1fr;
+  }
+
+  .score-big {
+    font-size: 32px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .quick-links,
+  .profile-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-panel {
+    height: calc(100vh - 230px);
+    min-height: 400px;
+  }
+
+  .commentary-item {
+    grid-template-columns: 38px 32px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .ask-form,
+  .chat-input-row {
+    flex-direction: column;
+  }
+}
