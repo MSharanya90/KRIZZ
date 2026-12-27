@@ -196,6 +196,19 @@ Deploy `backend/` as a **persistent Node.js web service** (do not use serverless
 - Health check: `/api/health`
 - Configure `DATABASE_URL`, `REDIS_URL` (optional), `JWT_SECRET`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and AI keys in the dashboard.
 
+### Frontend (GitHub Pages)
+
+GitHub Pages hosts the static React frontend at `https://<username>.github.io/KRIZZ/`. Because GitHub Pages cannot run a persistent Node.js server or WebSocket engine, deploy the backend on Render/Railway first, then wire its URLs:
+
+1. Open **Settings → Pages** on GitHub and set **Source** to **GitHub Actions**.
+2. Open **Settings → Secrets and variables → Actions → Variables** and add:
+   - `VITE_API_URL` — your deployed backend URL (e.g. `https://krikbuzz-live-api.onrender.com`)
+   - `VITE_WS_URL` — your deployed backend URL (same origin for Socket.IO `/ws`)
+3. Set `CORS_ORIGIN` on the backend to `https://<username>.github.io` (without a trailing slash).
+4. Push to `main` (or trigger **Actions → Deploy Frontend to GitHub Pages** manually).
+
+The workflow in `.github/workflows/deploy-pages.yml` builds with `VITE_BASE_PATH=/KRIZZ/` and adds `404.html` for client-side route reloads. `.github/workflows/ci.yml` runs backend tests, Prisma schema validation, and the frontend build on every push and pull request.
+
 ### Frontend (Vercel)
 
 - Set Root Directory to `frontend`
